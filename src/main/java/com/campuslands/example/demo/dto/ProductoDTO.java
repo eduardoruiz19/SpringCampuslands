@@ -11,6 +11,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class ProductoDTO {
     private Long id;
+    private String ref;
     private String detalle;
     private Double precio;
     private boolean disponible;

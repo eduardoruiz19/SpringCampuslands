@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.campuslands.example.demo.dto.DetalleVentaDTO;
 import com.campuslands.example.demo.dto.VentaDTO;
@@ -17,6 +18,7 @@ import com.campuslands.example.demo.repository.ClienteRepository;
 import com.campuslands.example.demo.repository.ProductoRepository;
 import com.campuslands.example.demo.repository.VentaRepository;
 
+@Service
 public class VentaService implements IVentaService {
     @Autowired
     private VentaRepository ventaRepository;
@@ -30,6 +32,24 @@ public class VentaService implements IVentaService {
     @Override
     public List<VentaDTO> getventas() {
         List<Venta> ventas = ventaRepository.findAll();
+
+        for (Venta v : ventas) {
+            System.out.println("Venta ID: " + v.getId());
+
+            if (v.getDetalleVenta() == null) {
+                System.out.println("detalleVenta es NULL");
+            } else {
+                System.out.println("Cantidad de detalles: " + v.getDetalleVenta().size());
+
+                v.getDetalleVenta().forEach(dv -> {
+                    System.out.println("   Detalle ID: " + dv.getId()
+                            + " | Producto: " + dv.getProducto().getDetalle()
+                            + " | Cantidad: " + dv.getCantidad()
+                            + " | Precio: " + dv.getPrecioUnitario());
+                });
+            }
+            System.out.println("----------------------------------");
+        }
         List<VentaDTO> ventasDTO = new ArrayList<>();
         VentaDTO dto;
         for (Venta v : ventas) {
@@ -47,7 +67,7 @@ public class VentaService implements IVentaService {
         if (ventaDTO.getIdCliente() == null)
             throw new RuntimeException("Debe indicar el Cliente");
         if (ventaDTO.getDetalleVenta() == null || ventaDTO.getDetalleVenta().isEmpty())
-            throw new RuntimeException("La venta Debe inclir al menus un producto");
+            throw new RuntimeException("La venta Debe incluir al menos un producto");
 
         // *Buscar el Cliente
         Cliente cli = clienteRepository.findById(ventaDTO.getIdCliente()).orElse(null);
@@ -61,7 +81,22 @@ public class VentaService implements IVentaService {
         v.setCliente(cli);
 
         // * Lista Detalle de venta */
+        List<DetalleVentaDTO> listaDetalleVenta = ventaDTO.getDetalleVenta();
+
+        System.out.println("Lista en Service:");
+        System.out.printf("%-5s %-20s %-5s %-10s %-10s%n",
+                "ID", "PRODUCTO", "CANT", "ID_PROD", "PRECIO");
+
+        listaDetalleVenta.forEach(dv -> {
+            System.out.printf("%-5d %-20s %-5d %-10d $%-10.2f%n",
+                    dv.getId(),
+                    dv.getNombreProducto(),
+                    dv.getCantidad(),
+                    dv.getIdProducto(),
+                    dv.getPrecioUnitario());
+        });
         List<DetalleVenta> detalles = new ArrayList<>();
+        Double total = 0d;
         for (DetalleVentaDTO detalleDto : ventaDTO.getDetalleVenta()) {
             Producto p = productoRepository.findById(detalleDto.getIdProducto()).orElse(null);
             if (p == null) {
@@ -73,13 +108,17 @@ public class VentaService implements IVentaService {
             detalleVenta.setCantidad(detalleDto.getCantidad());
             detalleVenta.setPrecioUnitario(detalleDto.getPrecioUnitario());
             detalles.add(detalleVenta);
+            total = total + detalleVenta.getCantidad() * detalleVenta.getPrecioUnitario();
         }
+        v.setTotal(total);
         v.setDetalleVenta(detalles);
 
         // * Guardar en la Base de Datos */
-        ventaRepository.save(v);
+        Venta vent = ventaRepository.save(v);
         // * Mapeo
-        VentaDTO vDto = Mapper.toDTO(v);
+        System.out.println("Venta guardada ID: " + vent.getId());
+        System.out.println("Detalles guardados: " + vent.getDetalleVenta().size());
+        VentaDTO vDto = Mapper.toDTO(vent);
         return vDto;
 
     }

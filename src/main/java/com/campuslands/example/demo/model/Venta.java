@@ -24,9 +24,9 @@ public class Venta {
     private LocalDate fecha;
     @ManyToOne
     private Cliente cliente;
-    private Long total;
+    private Double total;
 
-    @OneToMany(mappedBy = "venta") // * Nombre del Campo de la Clase Asociada */
+    @OneToMany(mappedBy = "venta", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<DetalleVenta> detalleVenta = new ArrayList<>();
 
 }

@@ -25,6 +25,7 @@ public class ClienteService implements IClienteService {
 
     @Override
     public ClienteDTO crear(ClienteDTO clienteDTO) {
+
         Cliente c = repository.save(Mapper.toEntity(clienteDTO));
         return Mapper.toDTO(c);
     }
@@ -33,7 +34,7 @@ public class ClienteService implements IClienteService {
     public ClienteDTO actualizar(Long id, ClienteDTO clienteDTO) {
         Cliente c = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Cliente no Encontrado"));
-
+        c.setCedula(clienteDTO.getCedula());
         c.setNombre(clienteDTO.getNombre());
         c.setApellido(clienteDTO.getApellido());
         c.setEmail(clienteDTO.getEmail());

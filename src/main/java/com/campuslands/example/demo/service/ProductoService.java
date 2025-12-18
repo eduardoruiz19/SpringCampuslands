@@ -3,6 +3,7 @@ package com.campuslands.example.demo.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.campuslands.example.demo.dto.ProductoDTO;
 import com.campuslands.example.demo.exception.NotFoundException;
@@ -10,6 +11,7 @@ import com.campuslands.example.demo.mapper.Mapper;
 import com.campuslands.example.demo.model.Producto;
 import com.campuslands.example.demo.repository.ProductoRepository;
 
+@Service
 public class ProductoService implements IProductoService {
 
     @Autowired
@@ -32,6 +34,7 @@ public class ProductoService implements IProductoService {
         Producto p = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Producto no Encontrado"));
 
+        p.setRef(productoDTO.getRef());
         p.setDetalle(productoDTO.getDetalle());
         p.setDisponible(productoDTO.isDisponible());
         p.setPrecio(productoDTO.getPrecio());

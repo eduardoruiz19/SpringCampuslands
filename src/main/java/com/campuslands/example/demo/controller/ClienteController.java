@@ -5,11 +5,13 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.campuslands.example.demo.dto.ClienteDTO;
+import com.campuslands.example.demo.exception.BadRequestException;
 import com.campuslands.example.demo.service.IClienteService;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,7 +32,14 @@ public class ClienteController {
     }
 
     @PostMapping
-    public ResponseEntity<ClienteDTO> crearCliente(@RequestBody ClienteDTO dto) {
+    public ResponseEntity<ClienteDTO> crearCliente(@Validated @RequestBody ClienteDTO dto) {
+        if (dto.getCedula() == null)
+            throw new BadRequestException("Cédula es Requerida");
+        if (dto.getNombre() == null)
+            throw new BadRequestException("Nombre es Requerido");
+        if (dto.getApellido() == null)
+            throw new BadRequestException("Apellido es Requerido");
+
         ClienteDTO creado = clienteService.crear(dto);
         return ResponseEntity.created(URI.create("/api/clientes" + creado.getId())).body(creado);
     }

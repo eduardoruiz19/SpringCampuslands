@@ -11,6 +11,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class ClienteDTO {
     private Long id;
+    private String cedula;
     private String nombre;
     private String apellido;
     private String email;

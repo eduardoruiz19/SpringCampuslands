@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RestController
 @RequestMapping("api/productos")
 public class ProductoController {
+
     @Autowired
     private IProductoService productoService;
 

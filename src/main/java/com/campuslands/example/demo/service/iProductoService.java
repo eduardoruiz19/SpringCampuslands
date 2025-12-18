@@ -5,6 +5,7 @@ import java.util.List;
 import com.campuslands.example.demo.dto.ProductoDTO;
 
 public interface IProductoService {
+
     List<ProductoDTO> getProductos();
 
     ProductoDTO crear(ProductoDTO productoDTO);
