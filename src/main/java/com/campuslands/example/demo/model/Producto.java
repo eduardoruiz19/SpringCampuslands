@@ -18,6 +18,7 @@ public class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String detalle;
     private Double precio;
     private boolean disponible;
