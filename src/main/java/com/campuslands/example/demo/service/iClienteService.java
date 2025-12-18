@@ -4,14 +4,14 @@ import java.util.List;
 
 import com.campuslands.example.demo.dto.ClienteDTO;
 
-public interface ClienteServiceImpl {
+public interface IClienteService {
     // * Definicion de la Logica */
     List<ClienteDTO> getClientes();
 
     ClienteDTO crear(ClienteDTO clienteDTO);
 
-    ClienteDTO actualizar(ClienteDTO clienteDTO);
+    ClienteDTO actualizar(Long id, ClienteDTO clienteDTO);
 
-    ClienteDTO borrar(ClienteDTO clienteDTO);
+    ClienteDTO borrar(Long id);
 
 }

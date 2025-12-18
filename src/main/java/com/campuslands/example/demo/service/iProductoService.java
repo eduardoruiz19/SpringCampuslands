@@ -4,13 +4,13 @@ import java.util.List;
 
 import com.campuslands.example.demo.dto.ProductoDTO;
 
-public interface iProductoService {
+public interface IProductoService {
     List<ProductoDTO> getProductos();
 
-    ProductoDTO crear(ProductoDTO clienteDTO);
+    ProductoDTO crear(ProductoDTO productoDTO);
 
-    ProductoDTO actualizar(ProductoDTO clienteDTO);
+    ProductoDTO actualizar(Long id, ProductoDTO productoDTO);
 
-    ProductoDTO borrar(ProductoDTO clienteDTO);
+    ProductoDTO borrar(Long id);
 
 }

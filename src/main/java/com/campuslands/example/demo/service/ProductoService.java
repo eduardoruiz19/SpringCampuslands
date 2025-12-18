@@ -1,7 +1,6 @@
 package com.campuslands.example.demo.service;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -11,7 +10,7 @@ import com.campuslands.example.demo.mapper.Mapper;
 import com.campuslands.example.demo.model.Producto;
 import com.campuslands.example.demo.repository.ProductoRepository;
 
-public class ProductoService implements iProductoService {
+public class ProductoService implements IProductoService {
 
     @Autowired
     private ProductoRepository repository;
@@ -36,13 +35,17 @@ public class ProductoService implements iProductoService {
         p.setDetalle(productoDTO.getDetalle());
         p.setDisponible(productoDTO.isDisponible());
         p.setPrecio(productoDTO.getPrecio());
-        return Mapper.toDTO(p);
+
+        return Mapper.toDTO(repository.save(p));
     }
 
     @Override
-    public ProductoDTO borrar(ProductoDTO productoDTO) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'borrar'");
+    public ProductoDTO borrar(Long id) {
+        Producto p = repository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Producto no Encontrado"));
+
+        repository.deleteById(id);
+        return Mapper.toDTO(p);
     }
 
 }
